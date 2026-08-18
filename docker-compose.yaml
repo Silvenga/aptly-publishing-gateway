@@ -1,0 +1,27 @@
+services:
+  aptly:
+    build:
+      context: ./docker/aptly
+    ports:
+      - "8080:8080"
+    volumes:
+      - aptly-data:/data
+    environment:
+      GPG_NAME_REAL: "Aptly Test Repository"
+      GPG_NAME_EMAIL: "repo@test.local"
+
+  api:
+    build:
+      context: .
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./docker/config.toml:/config/config.toml:ro
+    environment:
+      APTLY_PUBLISH_BIND: "0.0.0.0:8081"
+      APTLY_PUBLISH_APTLY_URL: "http://aptly:8080"
+    depends_on:
+      - aptly
+
+volumes:
+  aptly-data:

@@ -1,0 +1,23 @@
+# Example configuration for aptly-publish-api.
+#
+# Copy to config.toml and edit. Run the server with:
+#   aptly-publish-api --config-file config.toml
+#
+# This file contains only API keys. Infra concerns (bind address, etc.)
+# are always managed by clap flags and environment variables.
+#
+# Real API keys must not be committed. Keep config.toml out of the
+# repository (it is gitignored). Mount it as a Docker volume in
+# production.
+
+# API keys. Each key is a Bearer token. The `scope` field is a glob
+# pattern (shell-style, matched with the globset crate) that
+# restricts which package distributions the key may publish to.
+#
+# Examples:
+#   "main"        - exact match, only the "main" distribution.
+#   "staging/*"   - any distribution under "staging/".
+#   "*"           - all distributions (admin key).
+[[api_keys]]
+key = "change-me-please"
+scope = "*"
